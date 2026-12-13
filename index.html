@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>mohammed's — Wedding Invitation</title>
+  
+  <!-- Google Fonts for Luxury Editorial & Script Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+      :root {
+      --sage-dark: #4a5943;
+      --sage-main: #6a7c61;
+      --sage-light: #8ea085;
+      --cream-bg: #f6f1e7;
+      --cream-card: #efe7d6;
+      --gold-accent: #c5a368;
+      --gold-light: #e4d1ad;
+      --text-dark: #2f362b;
+      --text-muted: #687063;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--cream-bg);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Full screen on mobile, centered phone frame only on desktop */
+    .invitation-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--cream-bg);
+      position: relative;
+      overflow-x: hidden;
+    }
+/*
+    @media (min-width: 600px) {
+      body {
+        background-color: #1c2119;
+        display: flex;
+        justify-content: center;
+      }
+      .invitation-wrapper {
+        max-width: 450px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      .gate-overlay {
+        max-width: 450px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }*/
+
+    /* Lock scrolling until gates are opened */
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* =========================================
+       1. OPENING DOORS & CURTAIN OVERLAY
+       ========================================= */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 100;
+      display: flex;
+      pointer-events: auto;
+      transition: opacity 0.8s ease 1.4s, visibility 0.8s ease 1.4s;
+    }
+
+    .gate-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-door {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--sage-main) 0%, var(--sage-dark) 100%);
+      position: relative;
+      transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+
+    .gate-door::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image: radial-gradient(circle at 20% 25%, #ffffff 2px, transparent 3px),
+                        radial-gradient(circle at 75% 65%, #ffffff 2px, transparent 3px),
+                        radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.4) 0%, transparent 60%);
+      background-size: 60px 60px;
+    }
+
+    .gate-left {
+      border-right: 2px solid var(--gold-accent);
+      transform-origin: left center;
+    }
+
+    .gate-right {
+      border-left: 2px solid var(--gold-accent);
+      transform-origin: right center;
+    }
+
+    .gate-overlay.opened .gate-left {
+      transform: translateX(-100%);
+    }
+
+    .gate-overlay.opened .gate-right {
+      transform: translateX(100%);
+    }
+
+    .center-seal-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 105;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.4s ease, opacity 0.5s ease;
+    }
+
+    .gate-overlay.opened .center-seal-container {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .ribbon-line {
+      width: 3px;
+      height: 100vh;
+      height: 100dvh;
+      background: linear-gradient(to bottom, #9b7a42, var(--gold-light), #9b7a42);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: -1;
+    }
+
+    .ornate-badge {
+      width: 140px;
+      height: 175px;
+      background: radial-gradient(circle, #fbf6ec 40%, var(--gold-light) 100%);
+      border: 3px solid var(--gold-accent);
+      border-radius: 70px / 85px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 4px #fff8eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      animation: pulseBadge 2.2s infinite ease-in-out;
+    }
+
+    .ornate-badge span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: var(--sage-dark);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .ornate-badge small {
+      font-size: 20px;
+      color: var(--gold-accent);
+      margin-bottom: 4px;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* =========================================
+       2. HERO SECTION
+       ========================================= */
+    .hero-section {
+      position: relative;
+      padding: 75px 25px 55px;
+      text-align: center;
+      background: linear-gradient(180deg, #e7dcc8 0%, var(--cream-bg) 45%, #ebe1cf 100%);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(197, 163, 104, 0.3);
+    }
+
+    .curtain-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 130px;
+      background: 
+        radial-gradient(60% 90% at 15% 0%, #dfd1b8 70%, #cbb794 72%, transparent 74%),
+        radial-gradient(60% 90% at 85% 0%, #dfd1b8 70%, #cbb794 72%, transparent 74%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    .hero-content.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .heart-divider {
+      color: var(--sage-dark);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle-italic {
+      font-style: italic;
+      font-size: 20px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .couple-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 58px;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.05;
+      margin: 6px 0;
+    }
+
+    .parent-details {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 32px;
+      color: var(--gold-accent);
+      margin: 6px 0;
+    }
+
+    .garden-footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(197, 163, 104, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: var(--sage-main);
+      font-size: 14px;
+      letter-spacing: 3px;
+    }
+
+    /* =========================================
+       3. GENERAL SECTION STYLING
+       ========================================= */
+    section {
+      padding: 45px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 42px;
+      color: var(--text-dark);
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .blessing-text {
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .divider-line {
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+      margin: 30px auto 0;
+    }
+
+    /* =========================================
+       4. SCRATCH TO REVEAL HEART
+       ========================================= */
+    .scratch-section {
+      background-color: #f2ecdf;
+    }
+
+    .scratch-container {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin: 15px auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .revealed-date-box {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .revealed-date-box small {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .revealed-date-box strong {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--sage-dark);
+      margin: 4px 0;
+    }
+
+    .revealed-date-box span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    canvas#scratchCanvas {
+      position: relative;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--sage-dark);
+      color: #ffffff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(74, 89, 67, 0.25);
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================
+       5. PHOTO CAROUSEL
+       ========================================= */
+    .photo-card {
+      width: 100%;
+      height: 260px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 4px solid #ffffff;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #cfc6b4;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: var(--sage-dark);
+      width: 16px;
+      border-radius: 4px;
+    }
+
+    /* =========================================
+       6. COUNTDOWN TIMER
+       ========================================= */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .time-box {
+      background-color: #ffffff;
+      border: 1px solid rgba(197, 163, 104, 0.35);
+      border-radius: 10px;
+      padding: 14px 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .time-box .num {
+      display: block;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .time-box .label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       7. PROGRAM TIMELINE & PRE-WEDDING
+       ========================================= */
+    .timeline {
+      position: relative;
+      max-width: 320px;
+      margin: 25px auto 0;
+      text-align: left;
+      padding-left: 24px;
+      border-left: 1px solid var(--gold-accent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 26px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--sage-dark);
+      border: 2px solid var(--cream-bg);
+    }
+
+    .timeline-item h4 {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .timeline-item .time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      color: var(--sage-main);
+      margin: 3px 0;
+    }
+
+    .timeline-item p {
+      font-style: italic;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       8. VENUE & MAP
+       ========================================= */
+    .venue-name {
+      font-size: 23px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .venue-address {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 163, 104, 0.4);
+      margin-bottom: 16px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: sepia(20%) saturate(85%);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 11px 24px;
+      border: 1px solid var(--sage-dark);
+      color: var(--sage-dark);
+      text-decoration: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--sage-dark);
+      color: #ffffff;
+    }
+
+    /* =========================================
+       9. DRESS CODE & INFO CARDS
+       ========================================= */
+    .dress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .info-card {
+      background-color: #ffffff;
+      padding: 18px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(197, 163, 104, 0.25);
+    }
+
+    .info-card h4 {
+      font-size: 19px;
+      margin-bottom: 6px;
+      color: var(--sage-dark);
+    }
+
+    .info-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       10. RSVP FORM
+       ========================================= */
+    .rsvp-section {
+      background-color: #efe8d8;
+      padding-bottom: 65px;
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d5ccb8;
+      border-radius: 8px;
+      background-color: #faf7f0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage-dark);
+    }
+
+    .rsvp-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 15px;
+    }
+
+    .rsvp-success {
+      display: none;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      color: var(--sage-dark);
+      font-size: 18px;
+      margin-top: 15px;
+      border: 1px solid var(--sage-light);
+    }
+    
+    </style>
+
+</head>
+<body class="locked">
+<audio id="bh-music" src="love1.mp3"loop autoplay play>
+</audio>
+  <div class="invitation-wrapper">
+    
+    <!-- 1. INTERACTIVE OPENING GATE -->
+    <div class="gate-overlay" id="gateOverlay">
+      <div class="gate-door gate-left"></div>
+      <div class="gate-door gate-right"></div>
+      
+      <div class="center-seal-container" id="openBtn" role="button" tabindex="0" aria-label="Tap to open invitation">
+        <div class="ribbon-line"></div>
+        <div class="ornate-badge" onclick="playSong()">
+          <small>❦</small>
+          <span>Tap to Open</span>
+        </div>
+      </div>
+    </div>
+
+        <!-- 2. HERO SECTION -->
+    <header class="hero-section">
+      <div class="curtain-top"></div>
+      <div class="hero-content" id="heroContent">
+        <div class="heart-divider">♥</div>
+        <p class="subtitle-italic">
+          Bismillah<br>
+          Valima Invitation
+        </p>
+        
+        <h1 class="couple-name">Mohd. Arif</h1>
+        <p class="parent-details">
+          Son of Mr. &amp; Mrs. Mohd. Ather<br>
+          B.Tech • Mechanical Engineer
+        </p>
+
+        <div class="ampersand">&amp;</div>
+
+        <p class="parent-details" style="font-size: 16px; color: var(--text-dark); margin-top: 8px;">
+          Daughter of Mr. &amp; Mrs. Syed Jaleel<br>
+          <span style="font-size: 14px; color: var(--text-muted);">R/O Bodhan, Dist. Nizamabad</span>
+        </p>
+
+        <div class="garden-footer">
+          <span>✦</span> <span>❦</span> <span>✦</span>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- 3. WELCOME MESSAGE -->
+    <section>
+      <p class="blessing-text">
+        We are honored to welcome you to the valima celebration hosted by Mohammed's Family. As a new journey begins in faith and love, we thank you for being part of this blessed occasion.
+      </p>
+      <div class="divider-line"></div>
+    </section>
+
+    <!-- 4. SCRATCH TO REVEAL -->
+    <section class="scratch-section">
+      <h2 class="section-title">Scratch to Reveal</h2>
+      
+      <div class="scratch-container">
+        <div class="revealed-date-box">
+          <small>Save the Date</small>
+          <strong>December 25, 2026</strong>
+          <span>Friday • 08:30 PM</span>
+        </div>
+        <canvas id="scratchCanvas" width="240" height="220"></canvas>
+      </div>
+
+      <button class="btn-primary" id="saveDateBtn">
+        <span></span> Save the Date
+      </button>
+    </section>
+
+    <!-- 5. PHOTO GALLERY -->
+    <section>
+      <div class="photo-card">
+        <img id="galleryImg" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding Floral Decor">
+      </div>
+      <div class="carousel-dots" id="carouselDots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+    </section>
+
+    <!-- 6. COUNTDOWN TIMER -->
+    <section>
+      <h2 class="section-title">Counting Down to Forever</h2>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="num" id="days">00</span>
+          <span class="label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+      <div class="divider-line"></div>
+    </section>
+
+    <!-- 7. PROGRAM TIMELINE -->
+    <section>
+      <h2 class="section-title">Program Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Guest Arrival</h4>
+          <div class="time">Dec 25, 2026 • 07:00 PM</div>
+          <p>We warmly welcome you ♥</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Dinner</h4>
+          <div class="time">Dec 25, 2026 • 08:30 PM</div>
+          <p>Your presence means a lot!</p>
+        </div>
+
+      <div class="divider-line"></div>
+    </section>
+
+    <!-- 8. VENUE & GOOGLE MAPS -->
+    <section>
+      <h2 class="section-title">Venue</h2>
+      <div class="venue-name">Basera Convention</div>
+      <div class="venue-address">Bodhan - Nizamabad Rd, Khoja Colony / NRI Colony, Arsapally, Nizamabad, Telangana 503001</div>
+      
+      <div class="map-container">
+        <iframe 
+          src="https://maps.google.com/maps?q=Basera+Convention,+Khoja+Colony,+Nizamabad,+Telangana+503001&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Basera Convention Map">
+        </iframe>
+      </div>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Basera+Convention+Khoja+Colony+Nizamabad+Telangana" target="_blank" rel="noopener" class="btn-outline">
+        View on Google Maps
+      </a>
+      <div class="divider-line"></div>
+    </section>
+
+
+    <!-- 9. DRESS CODE & PRE-WEDDING EVENTS 
+    <section>
+      <h2 class="section-title">Dress Code</h2>
+      <div class="dress-grid">
+        <div class="info-card">
+          <h4>Women</h4>
+          <p>Elegant formal attire in pastel tones</p>
+        </div>
+        <div class="info-card">
+          <h4>Men</h4>
+          <p>Suit or traditional formal wear</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 40px;">Pre-Wedding Events</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Mehendi</h4>
+          <div class="time">Nov 28, 2026 • 8:30 PM</div>
+          <p>At Bride's House</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Haldi</h4>
+          <div class="time">Nov 29, 2026 • 8:00 PM</div>
+          <p>At Groom's House</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 40px;">Transportation &amp; Stay</h2>
+      <p class="blessing-text" style="font-size: 15px;">
+        Shuttle service will be available from Central Station at 9:30 AM. 
+        Special rates at <strong>The Grand Palace Hotel</strong> (5 mins from venue) using code <strong>WEDDING2026</strong>.
+      </p>
+      <div class="divider-line"></div>
+    </section>
+-->
+       <!-- 10. GIFTS & RSVP -->
+    <section class="rsvp-section">
+      <h2 class="section-title">Gifts</h2>
+      <p class="blessing-text" style="font-size: 15px; margin-bottom: 35px;">
+        Your love, blessings, and presence are the greatest gifts we could ever ask for.
+      </p>
+
+      <h2 class="section-title">Respond</h2>
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="form-group">
+          <label for="guestName">Full Name *</label>
+          <input type="text" id="guestName" placeholder="Your full name" required>
+        </div>
+      <!--  <div class="form-group">
+          <label for="attending">Will you be attending? *</label>
+          <select id="attending" required>
+            <option value="">Select an option</option>
+            <option value="Joyfully Accepts">Joyfully Accepts</option>
+            <option value="Regretfully Declines">Regretfully Declines</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guestCount">Number of Guests</label>
+          <select id="guestCount">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5+">5+ Guests</option>
+          </select>
+        </div>-->
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" rows="3" placeholder="Write a warm wish for the couple..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary rsvp-submit">Send Message on WhatsApp</button>
+      </form>
+
+      <div class="rsvp-success" id="rsvpSuccess">
+        Redirecting to WhatsApp... Thank you for your response! ♥
+      </div>
+    </section>
+
+
+  </div>
+
+  <script>
+  function playSong() {
+    const song = document.getElementById("bh-music");
+    song.play();
+  }
+    /* =========================================
+       1. DOOR OPENING ANIMATION
+       ========================================= */
+    const openBtn = document.getElementById('openBtn');
+    const gateOverlay = document.getElementById('gateOverlay');
+    const heroContent = document.getElementById('heroContent');
+
+    openBtn.addEventListener('click', () => {
+      gateOverlay.classList.add('opened');
+      heroContent.classList.add('revealed');
+      document.body.classList.remove('locked');
+    });
+
+    /* =========================================
+       2. SCRATCH-TO-REVEAL HEART CANVAS
+       ========================================= */
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+
+    function drawHeartScratchLayer() {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw Heart Shape Path
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.beginPath();
+      const topCurveHeight = h * 0.3;
+      ctx.moveTo(w / 2, topCurveHeight);
+      // Left curve
+      ctx.bezierCurveTo(w / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.bezierCurveTo(0, (h + topCurveHeight) / 2, w / 2, (h + topCurveHeight) / 1.4, w / 2, h);
+      // Right curve
+      ctx.bezierCurveTo(w / 2, (h + topCurveHeight) / 1.4, w, (h + topCurveHeight) / 2, w, topCurveHeight);
+      ctx.bezierCurveTo(w, 0, w / 2, 0, w / 2, topCurveHeight);
+      ctx.closePath();
+
+      // Sage Green Foil Gradient
+      const grad = ctx.createRadialGradient(w * 0.35, h * 0.35, 10, w * 0.5, h * 0.5, 140);
+      grad.addColorStop(0, '#9fb196');
+      grad.addColorStop(0.6, '#6a7c61');
+      grad.addColorStop(1, '#4a5943');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle Foil Shimmer Speckles
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+      for (let i = 0; i < 60; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    drawHeartScratchLayer();
+
+    function scratch(x, y) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if (isDrawing) { const p = getPos(e); scratch(p.x, p.y); } });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
+    canvas.addEventListener('touchmove', (e) => { if (isDrawing) { const p = getPos(e); scratch(p.x, p.y); } }, { passive: true });
+    window.addEventListener('touchend', () => { isDrawing = false; });
+
+    /* =========================================
+       3. SAVE TO DEVICE CALENDAR (ANDROID & IOS)
+       ========================================= */
+    document.getElementById('saveDateBtn').addEventListener('click', () => {
+      const title = encodeURIComponent('Valima Ceremony — Mohd. Arif');
+      const location = encodeURIComponent('Basera Convention, Bodhan - Nizamabad Rd, Khoja Colony, Nizamabad, Telangana 503001');
+      const details = encodeURIComponent('We are honored to welcome you to the Valima ceremony hosted by Mohammed’s Family.');
+      
+      // UTC timestamps for Dec 25, 2026: 10:30 AM IST = 05:00 UTC | 2:30 PM IST = 09:00 UTC
+      const startUTC = '20261225T050000Z';
+      const endUTC = '20261225T090000Z';
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+      if (isIOS) {
+        // iPhone / iPad Safari natively opens .ics directly in Apple Calendar
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'BEGIN:VEVENT',
+          `DTSTART:${startUTC}`,
+          `DTEND:${endUTC}`,
+          'SUMMARY:Valima Ceremony — Mohd. Arif',
+          'LOCATION:Basera Convention, Khoja Colony, Nizamabad, Telangana 503001',
+          'DESCRIPTION:We are honored to welcome you to the Valima ceremony hosted by Mohammed’s Family.',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+        window.location.href = dataUri;
+      } else {
+        // Android & Desktop: Opens Google Calendar app directly with event pre-filled
+        const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startUTC}/${endUTC}&details=${details}&location=${location}`;
+        window.open(googleCalUrl, '_blank');
+      }
+    });
+
+
+    /* =========================================
+       4. PHOTO CAROUSEL
+       ========================================= */
+    const images = [
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80'
+    ];
+    const galleryImg = document.getElementById('galleryImg');
+    const dots = document.querySelectorAll('.dot');
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = dot.getAttribute('data-index');
+        galleryImg.src = images[idx];
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+   /* =========================================
+       5. LIVE COUNTDOWN TIMER (DEC 25, 2026)
+       ========================================= */
+const weddingDate = new Date('December 25, 2026 10:30:00').getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+  
+  if (distance < 0) return;
+  
+  const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const s = Math.floor((distance % (1000 * 60)) / 1000);
+  
+  document.getElementById('days').innerText = String(d).padStart(2, '0');
+  document.getElementById('hours').innerText = String(h).padStart(2, '0');
+  document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+  document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+       /* =========================================
+       6. RSVP WHATSAPP REDIRECT
+       ========================================= */
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const phoneNumber = '918520830822'; // +91 9398222263 without '+' or spaces
+      const name = document.getElementById('guestName').value.trim();
+     /* const attending = document.getElementById('attending').value;
+      const guests = document.getElementById('guestCount').value;*/
+      const wish = document.getElementById('message').value.trim();
+
+      let whatsappText = `Invited Guest  \n` +
+                         `*Name:* ${name}\n`;
+
+   /*   if (attending === 'Joyfully Accepts') {
+        whatsappText += `*Guests:* ${guests}\n`;
+      }
+*/
+      if (wish) {
+        whatsappText += `*Message:* ${wish}`;
+      }
+
+      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappText)}`;
+
+      document.getElementById('rsvpSuccess').style.display = 'block';
+      window.open(whatsappURL, '_blank');
+    });
+
+  </script>
+</body>
+</html>
